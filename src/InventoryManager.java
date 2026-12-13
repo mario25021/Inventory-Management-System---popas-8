@@ -1,4 +1,3 @@
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class InventoryManager {
@@ -15,10 +14,31 @@ public class InventoryManager {
         produse.add(produs);
     }
 
-    public void displayAllProducts(ArrayList produse)
+    public void displayAllProducts()
     {
-        System.out.println(produse);
+        if (produse.isEmpty())
+        {
+            System.out.println("no products in inventory");
+            return;
+        }
+        for (Product produs : produse)
+        {
+            System.out.println(produs);
+        }
     }
+
+    public Product findProductById(int id)
+    {
+        System.out.print("Enter product ID: ");
+        int searchId = Integer.parseInt(Main.scanner.nextLine().trim());
+        for (Product produs : produse)
+        {
+            if (produs.getId()== id)
+                return produs;
+        }
+        return null;
+    }
+
 
 
 }

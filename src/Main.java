@@ -29,7 +29,7 @@ public class Main{
             switch (alegere)
             {
                 case 1-> addProduct(inventory);
-                //case 2 -> inventory.displayAllProducts(product.produse);
+                case 2 -> inventory.displayAllProducts();
                 case 7 -> continua=0;
                 default -> System.out.println("not a valid option");
             }
@@ -58,9 +58,7 @@ public class Main{
         boolean test=false;
 
         System.out.print("product Id: ");
-        int id = scanner.nextInt();
-
-        scanner.nextLine();
+        int id = Integer.parseInt(scanner.nextLine().trim());
 
         /*
         while(test==false) {
@@ -71,22 +69,21 @@ public class Main{
             }
             test=true;
         }*/
+
+
         System.out.print("Product name: ");
         String name = scanner.nextLine();
 
         System.out.print("Quantity: ");
-        int quantity=scanner.nextInt();
+        int quantity = Integer.parseInt(scanner.nextLine().trim());
 
         System.out.print("Price: ");
-        double price = scanner.nextDouble();
-
-        scanner.nextLine();
+        double price = Double.parseDouble(scanner.nextLine().trim().replace(',', '.'));
 
         System.out.print("Category: ");
         String category = scanner.nextLine();
 
-        Product produs = new Product(id,name,quantity,price,category);
-
+        Product produs = new Product(id, name, quantity, price, category);
         inventory.addProduct(produs);
     }
 
