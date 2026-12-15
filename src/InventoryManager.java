@@ -44,6 +44,20 @@ public class InventoryManager {
 
     }
 
+    public boolean deleteProductById(int id)
+    {
+        Product found = findProductById(id);
+        if(found != null)
+        {
+            produse.remove(found);
+            return true;
+        }
+        else{
+        return false;
+        }
+    }
+
+
 
 
 

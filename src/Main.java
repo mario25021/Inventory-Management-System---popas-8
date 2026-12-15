@@ -1,4 +1,7 @@
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
+import java.io.FileWriter;
 
 public class Main{
 
@@ -6,6 +9,14 @@ public class Main{
 
     public static void main(String[] args)
     {
+        /*
+        try(FileWriter filewriter= new FileWriter("text.txt"))
+        {
+
+        }
+        catch(java.io.IOException e){
+            System.out.println("Could not write file");
+        }*/
 
         InventoryManager inventory = new InventoryManager();
         int alegere=-1;
@@ -99,6 +110,20 @@ public class Main{
                     else
                     {
                         System.out.println("Product not found");
+                    }
+
+                }
+
+                case 5 ->{
+                    System.out.print("Type the ID of the product you want to remove from the list:");
+                    int searchId=Integer.parseInt(scanner.nextLine().trim());
+
+                    if(inventory.deleteProductById(searchId))
+                    {
+                        System.out.println("Product removed");
+                    }
+                    else {
+                        System.out.println("Product was not found");
                     }
 
                 }
