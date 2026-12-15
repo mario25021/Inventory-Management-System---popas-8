@@ -30,6 +30,50 @@ public class Main{
             {
                 case 1-> addProduct(inventory);
                 case 2 -> inventory.displayAllProducts();
+                case 3 -> {
+                    System.out.println("Enter product Id: ");
+                    int searchId=Integer.parseInt(scanner.nextLine().trim());
+                    Product found = inventory.findProductById(searchId);
+                    if(found!=null)
+                    {
+                        System.out.println("found" + found);
+                    }
+                    else
+                    {
+                        System.out.println("Product not found");
+                    }
+                }
+
+
+                //WIP
+                /*
+                case 4->{
+                    System.out.println("The ID of the product you want to update: ");
+                    int searchid=Integer.parseInt(scanner.nextLine().trim());
+                    Product found = inventory.findProductById(searchid);
+                    if(found!=null)
+                    {
+                        System.out.println("what do you wanna change?(1-name; 2- quantity; 3-price; 4-category)");
+                        int choise=Integer.parseInt(scanner.nextLine().trim());
+                        switch (choise)
+                        {
+                            case 1->{
+                                System.out.print("The new name of the product will be: ");
+                                String newThing=scanner.nextLine();
+                                found.setName(newThing);
+                            }
+                        }
+
+                    }
+                    else
+                    {
+                        System.out.println("Product not found");
+                    }
+
+                }
+
+                 */
+
                 case 7 -> continua=0;
                 default -> System.out.println("not a valid option");
             }
@@ -86,6 +130,7 @@ public class Main{
         Product produs = new Product(id, name, quantity, price, category);
         inventory.addProduct(produs);
     }
+
 
 
 }

@@ -4,40 +4,46 @@ public class InventoryManager {
 
     private ArrayList<Product> produse;
 
-    public InventoryManager()
-    {
-        produse =new ArrayList<>();
+    public InventoryManager() {
+        produse = new ArrayList<>();
     }
 
-    public void addProduct(Product produs)
-    {
+    public void addProduct(Product produs) {
         produse.add(produs);
     }
 
-    public void displayAllProducts()
-    {
-        if (produse.isEmpty())
-        {
+    public void displayAllProducts() {
+        if (produse.isEmpty()) {
             System.out.println("no products in inventory");
             return;
         }
-        for (Product produs : produse)
-        {
+        for (Product produs : produse) {
             System.out.println(produs);
         }
     }
 
-    public Product findProductById(int id)
-    {
-        System.out.print("Enter product ID: ");
-        int searchId = Integer.parseInt(Main.scanner.nextLine().trim());
-        for (Product produs : produse)
-        {
-            if (produs.getId()== id)
+    public Product findProductById(int id) {
+
+        for (Product produs : produse) {
+            if (produs.getId() == id)
                 return produs;
         }
         return null;
     }
+
+    public Product updateProduct(int id)
+    {
+
+        for(Product produs : produse)
+        {
+            if(produs.getId() == id)
+                return produs;
+        }
+        return null;
+
+
+    }
+
 
 
 
