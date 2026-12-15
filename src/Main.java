@@ -45,15 +45,14 @@ public class Main{
                 }
 
 
-                //WIP
-                /*
+
                 case 4->{
                     System.out.println("The ID of the product you want to update: ");
                     int searchid=Integer.parseInt(scanner.nextLine().trim());
                     Product found = inventory.findProductById(searchid);
                     if(found!=null)
                     {
-                        System.out.println("what do you wanna change?(1-name; 2- quantity; 3-price; 4-category)");
+                        System.out.println("what do you wanna change?(1 - name; 2 - quantity; 3 - price; 4 - category; 5 - all)");
                         int choise=Integer.parseInt(scanner.nextLine().trim());
                         switch (choise)
                         {
@@ -61,6 +60,38 @@ public class Main{
                                 System.out.print("The new name of the product will be: ");
                                 String newThing=scanner.nextLine();
                                 found.setName(newThing);
+                            }
+                            case 2->{
+                                System.out.print("The new quantity of the product will be: ");
+                                int newThing=Integer.parseInt(scanner.nextLine().trim());
+                                found.setPrice(newThing);
+                            }
+                            case 3->{
+                                System.out.print("The new price of the product will be: ");
+                                double newThing=Double.parseDouble(scanner.nextLine().trim());
+                                found.setPrice(newThing);
+                            }
+                            case 4->{
+                                System.out.print("The new category of the product will be: ");
+                                String newThing=scanner.nextLine();
+                                found.setCategory(newThing);
+                            }
+                            case 5->{
+                                System.out.print("The new name of the product will be: ");
+                                String newThing=scanner.nextLine();
+                                found.setName(newThing);
+
+                                System.out.print("The new quantity of the product will be: ");
+                                int newThing1=Integer.parseInt(scanner.nextLine().trim());
+                                found.setPrice(newThing1);
+
+                                System.out.print("The new price of the product will be: ");
+                                double newThing2=Double.parseDouble(scanner.nextLine().trim());
+                                found.setPrice(newThing2);
+
+                                System.out.print("The new category of the product will be: ");
+                                String newThing3=scanner.nextLine();
+                                found.setCategory(newThing3);
                             }
                         }
 
@@ -72,7 +103,6 @@ public class Main{
 
                 }
 
-                 */
 
                 case 7 -> continua=0;
                 default -> System.out.println("not a valid option");
