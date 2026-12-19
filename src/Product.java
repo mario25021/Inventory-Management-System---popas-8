@@ -61,20 +61,11 @@ public class Product {
         this.category=category;
     }
 
-    public void afisareInformatii()
-    {
-        System.out.println("ID: " + id);
-        System.out.println("Name: " + name);
-        System.out.println("Quantity: " + quantity);
-        System.out.println("Price: " + price);
-        System.out.println("Category: " + category);
-
-    }
 
     @Override
     public String toString()
     {
-        return "ID: " + id + " | Name: " + name + " | Price: " + price + " | Quantity: " + quantity;
+        return "ID: " + id + " | Name: " + name + " | Price: " + price + " | Quantity: " + quantity + " | Category: " + category;
     }
 
 

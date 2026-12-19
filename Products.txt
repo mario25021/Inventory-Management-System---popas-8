@@ -1,1 +1,2 @@
-ID= 300 | Name: nfgeai | Price= 698.0 | Category= nagifegeaijo
+1;Mouse;10;24.99;Electronics
+2;Mouse Pro;8;39.99;Peripherals

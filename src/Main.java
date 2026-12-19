@@ -32,12 +32,11 @@ public class Main{
                 case 1-> addProduct(inventory);
                 case 2 -> inventory.displayAllProducts();
                 case 3 -> {
-                    System.out.println("Enter product Id: ");
-                    int searchId=Integer.parseInt(scanner.nextLine().trim());
+                    int searchId=readInt("Enter product Id: ");
                     Product found = inventory.findProductById(searchId);
                     if(found!=null)
                     {
-                        System.out.println("found" + found);
+                        System.out.println("Found: " + found);
                     }
                     else
                     {
@@ -48,52 +47,43 @@ public class Main{
 
 
                 case 4->{
-                    System.out.println("The ID of the product you want to update: ");
-                    int searchid=Integer.parseInt(scanner.nextLine().trim());
+                    int searchid=readInt("The ID of the product you want to update: ");
                     Product found = inventory.findProductById(searchid);
                     if(found!=null)
                     {
-                        System.out.println("what do you wanna change?(1 - name; 2 - quantity; 3 - price; 4 - category; 5 - all)");
-                        int choise=Integer.parseInt(scanner.nextLine().trim());
+                        int choise=readInt("what do you wanna change?(1 - name; 2 - quantity; 3 - price; 4 - category; 5 - all)");
                         switch (choise)
                         {
                             case 1->{
-                                System.out.print("The new name of the product will be: ");
-                                String newThing=scanner.nextLine();
-                                found.setName(newThing);
+                                String newName=readNonEmptyString("The new name of the product will be: ");
+                                found.setName(newName);
                             }
                             case 2->{
-                                System.out.print("The new quantity of the product will be: ");
-                                int newThing=Integer.parseInt(scanner.nextLine().trim());
-                                found.setQuantity(newThing);
+                                int newQuantity=readNonNegativeInt("The new quantity of the product will be: ");
+                                found.setQuantity(newQuantity);
                             }
                             case 3->{
-                                System.out.print("The new price of the product will be: ");
-                                double newThing=Double.parseDouble(scanner.nextLine().trim());
-                                found.setPrice(newThing);
+                                double newPrice=readNonNegativeDouble("The new price of the product will be: ");
+                                found.setPrice(newPrice);
                             }
                             case 4->{
-                                System.out.print("The new category of the product will be: ");
-                                String newThing=scanner.nextLine();
-                                found.setCategory(newThing);
+                                String newCategory=readNonEmptyString("The new category of the product will be: ");
+                                found.setCategory(newCategory);
                             }
                             case 5->{
-                                System.out.print("The new name of the product will be: ");
-                                String newThing=scanner.nextLine();
-                                found.setName(newThing);
+                                String newName=readNonEmptyString("The new name of the product will be: ");
+                                found.setName(newName);
 
-                                System.out.print("The new quantity of the product will be: ");
-                                int newThing1=Integer.parseInt(scanner.nextLine().trim());
-                                found.setPrice(newThing1);
+                                int newQuantity=readNonNegativeInt("The new quantity of the product will be: ");
+                                found.setQuantity(newQuantity);
 
-                                System.out.print("The new price of the product will be: ");
-                                double newThing2=Double.parseDouble(scanner.nextLine().trim());
-                                found.setPrice(newThing2);
+                                double newPrice=readNonNegativeDouble("The new price of the product will be: ");
+                                found.setPrice(newPrice);
 
-                                System.out.print("The new category of the product will be: ");
-                                String newThing3=scanner.nextLine();
-                                found.setCategory(newThing3);
+                                String newCategory=readNonEmptyString("The new category of the product will be: ");
+                                found.setCategory(newCategory);
                             }
+                            default -> System.out.println("Invalid choice");
 
                         }
 
@@ -106,8 +96,7 @@ public class Main{
                 }
 
                 case 5 ->{
-                    System.out.print("Type the ID of the product you want to remove from the list:");
-                    int searchId=Integer.parseInt(scanner.nextLine().trim());
+                    int searchId=readInt("Type the ID of the product you want to remove from the list: ");
 
                     if(inventory.deleteProductById(searchId))
                     {
@@ -119,7 +108,7 @@ public class Main{
 
                 }
                 case 6->{
-                    boolean maiDeparte= inventory.saveToFile("text.txt");
+                    boolean maiDeparte= inventory.saveToFile("Products.txt");
                     if(maiDeparte)
                     {
 
@@ -154,27 +143,105 @@ public class Main{
                 "Choose an option:");
     }
 
-    public static void addProduct(InventoryManager inventory)
-    {
-        boolean test=false;
+    public static void addProduct(InventoryManager inventory) {
+        int id = 0;
+        while (true) {
+            System.out.print("Product ID: ");
+            try {
+                id = Integer.parseInt(scanner.nextLine().trim());
+                if (id <= 0) {
+                    System.out.println("ID must be greater than 0.");
+                    continue;
+                }
+                if (inventory.findProductById(id) != null) {
+                    System.out.println("This ID already exists. Enter a different ID.");
+                    continue;
+                }
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid ID. Please enter a valid number.");
+            }
+        }
 
-        System.out.print("product Id: ");
-        int id = Integer.parseInt(scanner.nextLine().trim());
-
-        System.out.print("Product name: ");
-        String name = scanner.nextLine();
-
-        System.out.print("Quantity: ");
-        int quantity = Integer.parseInt(scanner.nextLine().trim());
-
-        System.out.print("Price: ");
-        double price = Double.parseDouble(scanner.nextLine().trim().replace(',', '.'));
-
-        System.out.print("Category: ");
-        String category = scanner.nextLine();
+        String name = readNonEmptyString("Product name: ");
+        int quantity = readNonNegativeInt("Quantity: ");
+        double price = readNonNegativeDouble("Price: ");
+        String category = readNonEmptyString("Category: ");
 
         Product produs = new Product(id, name, quantity, price, category);
         inventory.addProduct(produs);
+        System.out.println("Product added successfully.");
+    }
+
+    static int readInt(String prompt)
+    {
+        while(true)
+        {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
+        }
+    }
+
+    static double readDouble(String prompt)
+    {
+        while(true)
+        {
+            System.out.print(prompt);
+            try {
+                double value = Double.parseDouble(scanner.nextLine().trim().replace(',', '.'));
+                if (Double.isNaN(value) || Double.isInfinite(value)) {
+                    System.out.println("Invalid number. Please try again.");
+                    continue;
+                }
+                return value;
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
+        }
+    }
+
+    static String readNonEmptyString(String prompt)
+    {
+        while(true)
+        {
+            System.out.print(prompt);
+            String value = scanner.nextLine().trim();
+            if (value.isEmpty()) {
+                System.out.println("This field cannot be empty.");
+                continue;
+            }
+            return value;
+        }
+    }
+
+    static int readNonNegativeInt(String prompt)
+    {
+        while(true)
+        {
+            int value = readInt(prompt);
+            if (value < 0) {
+                System.out.println("Value cannot be negative.");
+                continue;
+            }
+            return value;
+        }
+    }
+
+    static double readNonNegativeDouble(String prompt)
+    {
+        while(true)
+        {
+            double value = readDouble(prompt);
+            if (value < 0) {
+                System.out.println("Value cannot be negative.");
+                continue;
+            }
+            return value;
+        }
     }
 
 

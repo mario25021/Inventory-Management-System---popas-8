@@ -33,18 +33,6 @@ public class InventoryManager {
         return null;
     }
 
-    public Product updateProduct(int id)
-    {
-
-        for(Product produs : produse)
-        {
-            if(produs.getId() == id)
-                return produs;
-        }
-        return null;
-
-
-    }
 
     public boolean deleteProductById(int id)
     {
@@ -63,9 +51,12 @@ public class InventoryManager {
     {
         try(FileWriter fileWriter = new FileWriter(filename)) {
             for (Product p : produse) {
-                String linie = "ID= " + p.getId() + " | " + "Name: " + p.getName() + " | " + "Price= " + p.getPrice() + " | " + "Category= " + p.getCategory()+"\n";
-
-                fileWriter.write(linie);
+                String line = p.getId() + ";"
+                        + p.getName() + ";"
+                        + p.getQuantity() + ";"
+                        + p.getPrice() + ";"
+                        + p.getCategory() + "\n";
+                fileWriter.write(line);
             }
             return true;
 
@@ -73,7 +64,6 @@ public class InventoryManager {
             return false;
         }
     }
-
 
 
 

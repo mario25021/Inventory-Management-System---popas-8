@@ -1,1 +1,0 @@
-ID= 300 | Name: mario | Price= 20.0 | Category= mario
