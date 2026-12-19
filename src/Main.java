@@ -1,7 +1,5 @@
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.Scanner;
-import java.io.FileWriter;
+
 
 public class Main{
 
@@ -9,19 +7,11 @@ public class Main{
 
     public static void main(String[] args)
     {
-        /*
-        try(FileWriter filewriter= new FileWriter("text.txt"))
-        {
-
-        }
-        catch(java.io.IOException e){
-            System.out.println("Could not write file");
-        }*/
 
         InventoryManager inventory = new InventoryManager();
         int alegere=-1;
 
-        //Product product=new Product(101,"Laptop",15,2499.99,"Electronics");
+
         int continua=1;
         while(continua==1) {
             afisare();
@@ -75,7 +65,7 @@ public class Main{
                             case 2->{
                                 System.out.print("The new quantity of the product will be: ");
                                 int newThing=Integer.parseInt(scanner.nextLine().trim());
-                                found.setPrice(newThing);
+                                found.setQuantity(newThing);
                             }
                             case 3->{
                                 System.out.print("The new price of the product will be: ");
@@ -104,6 +94,7 @@ public class Main{
                                 String newThing3=scanner.nextLine();
                                 found.setCategory(newThing3);
                             }
+
                         }
 
                     }
@@ -127,7 +118,18 @@ public class Main{
                     }
 
                 }
+                case 6->{
+                    boolean maiDeparte= inventory.saveToFile("text.txt");
+                    if(maiDeparte)
+                    {
 
+                        System.out.println("Changes are saved");
+                    }
+                    else
+                    {
+                        System.out.println("Failed to save file");
+                    }
+                }
 
                 case 7 -> continua=0;
                 default -> System.out.println("not a valid option");
@@ -158,17 +160,6 @@ public class Main{
 
         System.out.print("product Id: ");
         int id = Integer.parseInt(scanner.nextLine().trim());
-
-        /*
-        while(test==false) {
-            System.out.print("Product name: ");
-            String name = scanner.nextLine();
-            if (name.trim().isEmpty()) {
-                System.out.println("nu merge");
-            }
-            test=true;
-        }*/
-
 
         System.out.print("Product name: ");
         String name = scanner.nextLine();

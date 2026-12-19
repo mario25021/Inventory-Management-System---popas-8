@@ -1,3 +1,5 @@
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class InventoryManager {
@@ -56,6 +58,22 @@ public class InventoryManager {
         return false;
         }
     }
+
+    public boolean saveToFile(String filename)
+    {
+        try(FileWriter fileWriter = new FileWriter(filename)) {
+            for (Product p : produse) {
+                String linie = "ID= " + p.getId() + " | " + "Name: " + p.getName() + " | " + "Price= " + p.getPrice() + " | " + "Category= " + p.getCategory()+"\n";
+
+                fileWriter.write(linie);
+            }
+            return true;
+
+        }catch(IOException e){
+            return false;
+        }
+    }
+
 
 
 
